@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam Schwab Portfolio</title>
+<meta name="description" content="Sam Schwab, Industrial Design student at Drexel University. Portable audio, form studies and product design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a student's design portfolio, confident and tidy
+   IDEA a product spec sheet for rugged portable audio gear
+   PICTURE a large drawn portable speaker with callouts to its parts
+   COLOUR concrete ground, graphite ink, signal orange accent
+   TYPE Barlow Condensed 800 display + Barlow text
+   LAYOUT name across the top, speaker full width beneath; phone stacks name, picture, links */
+:root{color-scheme:light dark;--bg:light-dark(#f2f1ee,#131416);--ink:light-dark(#17181a,#ecebe7);--mute:light-dark(#5d5f63,#a3a5aa);--panel:light-dark(#e3e1dc,#1e2023);--line:light-dark(#cfccc5,#2f3236);--org:#ff5a1f;--gr:light-dark(#2a2c30,#3a3d42);--gr2:light-dark(#1b1c1f,#25272b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.5vw,48px)}
+h3{font-size:26px}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.solid{background:var(--org);border-color:var(--org);color:#111}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px max(5vw,16px)}
+.logo{font:800 24px/1 "Barlow Condensed",sans-serif;text-decoration:none}
+.logo span{color:var(--org)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-weight:500;padding:10px 0;display:inline-block}
+nav ul a:hover{color:var(--org)}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Sam Schwab<span>.</span></a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#process">Workflow</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(64px,11vw,148px);line-height:.92;letter-spacing:-.02em}
+.hero p{font-size:18px;max-width:34em;margin:0 0 18px;color:var(--mute)}
+.hero p strong{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stage{position:relative;margin-top:clamp(20px,3vw,40px);background:var(--panel);border-top:1px solid var(--line)}
+.stage svg{width:100%;height:auto}
+.stage text{font:600 22px Barlow,sans-serif;fill:var(--ink)}
+.stage .ln{stroke:var(--ink);stroke-width:1.5;fill:none}
+.stage .dot{fill:var(--org)}
+@media(max-width:760px){.hero .top{grid-template-columns:1fr}.callout{display:none}}
+</style>
+<header class="band hero" id="top">
+  <div class="wrap top">
+    <h1>Sam Schwab</h1>
+    <div>
+      <p><strong>Industrial Design student at Drexel University.</strong> I design compact audio gear that has to be loud, survive being dropped, and run all day on one charge.</p>
+      <div class="cta">
+        <a class="btn solid" href="#work">See my work</a>
+        <a class="btn" href="resume.pdf">Resume</a>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="stage">
+  <!-- HERO PICTURE: swap this SVG for a render of your own, e.g. <img src="images/hero.jpg" alt="..."> -->
+  <svg viewBox="0 0 1200 470" role="img" aria-label="Drawing of a rugged portable speaker with a strap, rubber end caps and a dot grille">
+    <defs>
+      <pattern id="grille" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="3.6" fill="#0e0f11"/></pattern>
+      <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d42"/><stop offset="1" stop-color="#1c1d20"/></linearGradient>
+      <linearGradient id="cap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#d9440f"/></linearGradient>
+      <radialGradient id="drv" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#4a4d53"/><stop offset="1" stop-color="#1a1b1e"/></radialGradient>
+    </defs>
+    <ellipse cx="600" cy="418" rx="330" ry="22" fill="#000" opacity=".18"/>
+    <path d="M430 118 C470 30 730 30 770 118" fill="none" stroke="#d9440f" stroke-width="20" stroke-linecap="round"/>
+    <path d="M430 118 C470 30 730 30 770 118" fill="none" stroke="#ff8a5c" stroke-width="4" stroke-dasharray="10 9" opacity=".7"/>
+    <rect x="330" y="112" width="540" height="290" rx="46" fill="url(#body)"/>
+    <rect x="330" y="112" width="540" height="290" rx="46" fill="none" stroke="#5a5e65" stroke-width="2"/>
+    <path d="M378 116 H822" stroke="#6b7078" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#4a4e55"><rect x="548" y="100" width="26" height="12" rx="4"/><rect x="587" y="100" width="26" height="12" rx="4"/><rect x="626" y="100" width="26" height="12" rx="4"/></g>
+    <rect x="378" y="152" width="444" height="214" rx="26" fill="#141517"/>
+    <circle cx="490" cy="259" r="82" fill="url(#drv)"/><circle cx="710" cy="259" r="82" fill="url(#drv)"/>
+    <circle cx="490" cy="259" r="34" fill="#2b2d31"/><circle cx="710" cy="259" r="34" fill="#2b2d31"/>
+    <rect x="378" y="152" width="444" height="214" rx="26" fill="url(#grille)" opacity=".85"/>
+    <rect x="378" y="152" width="444" height="214" rx="26" fill="none" stroke="#000" stroke-width="3"/>
+    <rect x="566" y="378" width="68" height="8" rx="4" fill="#ff5a1f"/>
+    <path d="M330 158 a46 46 0 0 1 46 -46 h18 v290 h-18 a46 46 0 0 1 -46 -46z" fill="url(#cap)"/>
+    <path d="M870 158 a46 46 0 0 0 -46 -46 h-18 v290 h18 a46 46 0 0 0 46 -46z" fill="url(#cap)"/>
+    <path d="M342 170 v172" stroke="#ffb08f" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <g class="callout">
+      <path class="ln" d="M452 80 L300 60 H150"/><circle class="dot" cx="452" cy="80" r="6"/><text x="150" y="48">Woven carry strap</text>
+      <path class="ln" d="M612 100 L760 30 H950"/><circle class="dot" cx="612" cy="100" r="6"/><text x="800" y="22">Top-mounted controls</text>
+      <path class="ln" d="M440 300 L300 330 H120"/><circle class="dot" cx="440" cy="300" r="6"/><text x="120" y="318">Dual passive radiators</text>
+      <path class="ln" d="M850 300 L930 330 H1090"/><circle class="dot" cx="850" cy="300" r="6"/><text x="930" y="318">Rubber end caps</text>
+    </g>
+  </svg>
+</div>
+
+<style>
+.sample{font-size:14px;color:var(--mute);margin:8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.card{display:flex;flex-direction:column;background:var(--panel);border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card .art{aspect-ratio:4/3;display:grid;place-items:center}
+.card .art svg{width:100%;height:100%}
+.card .txt{padding:18px 20px 22px}
+.card .meta{font-size:14px;color:var(--mute);margin:4px 0 8px}
+.card p{margin:0}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <p class="sample">Sample project write-ups for layout. Swap in your own titles, text and images.</p>
+    <div class="grid">
+      <!-- PROJECT 1: replace the <svg> in .art with <img src="images/project1.jpg" alt="..."> -->
+      <a class="card" href="#process">
+        <div class="art" style="background:#ff5a1f">
+          <svg viewBox="0 0 400 300" aria-hidden="true"><ellipse cx="200" cy="246" rx="130" ry="10" fill="#000" opacity=".2"/><path d="M140 96 C160 50 240 50 260 96" fill="none" stroke="#1b1c1f" stroke-width="10" stroke-linecap="round"/><rect x="90" y="92" width="220" height="146" rx="26" fill="#1f2124"/><rect x="112" y="112" width="176" height="106" rx="14" fill="url(#grille)"/><path d="M90 118a26 26 0 0 1 26-26h8v146h-8a26 26 0 0 1-26-26z" fill="#f2f1ee"/><path d="M310 118a26 26 0 0 0-26-26h-8v146h8a26 26 0 0 0 26-26z" fill="#f2f1ee"/></svg>
+        </div>
+        <div class="txt"><h3>Trailhead portable speaker</h3><div class="meta">Personal project · Audio</div><p>A drop-tough speaker built around two passive radiators and a battery sized for a full weekend outdoors.</p></div>
+      </a>
+      <!-- PROJECT 2 -->
+      <a class="card" href="#process">
+        <div class="art" style="background:#2a2c30">
+          <svg viewBox="0 0 400 300" aria-hidden="true"><rect x="40" y="236" width="320" height="10" rx="5" fill="#ff5a1f"/><g><rect x="70" y="92" width="96" height="144" rx="12" fill="#e9e7e2"/><circle cx="118" cy="190" r="30" fill="#2a2c30"/><circle cx="118" cy="190" r="11" fill="#55585e"/><circle cx="118" cy="126" r="14" fill="#2a2c30"/></g><g><rect x="234" y="92" width="96" height="144" rx="12" fill="#e9e7e2"/><circle cx="282" cy="190" r="30" fill="#2a2c30"/><circle cx="282" cy="190" r="11" fill="#55585e"/><circle cx="282" cy="126" r="14" fill="#2a2c30"/></g><rect x="176" y="196" width="48" height="40" rx="8" fill="#ff5a1f"/></svg>
+        </div>
+        <div class="txt"><h3>Compact desk audio system</h3><div class="meta">Personal project · Audio</div><p>A two-speaker system and small amp that fit on a dorm desk without giving up volume.</p></div>
+      </a>
+      <!-- PROJECT 3 -->
+      <a class="card" href="#process">
+        <div class="art" style="background:#d9d6cf">
+          <svg viewBox="0 0 400 300" aria-hidden="true"><defs><linearGradient id="foam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#a9a59c"/></linearGradient><linearGradient id="foam2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e8a81"/><stop offset="1" stop-color="#f4f2ee"/></linearGradient></defs><ellipse cx="200" cy="250" rx="120" ry="10" fill="#000" opacity=".15"/><path d="M110 236 C90 160 140 70 210 64 C290 58 318 150 294 236 Z" fill="url(#foam)"/><path d="M168 236 C160 170 190 120 230 126 C268 132 270 196 252 236 Z" fill="url(#foam2)"/><path d="M110 236 H294" stroke="#6e6a62" stroke-width="3"/></svg>
+        </div>
+        <div class="txt"><h3>Concave / Convex form study</h3><div class="meta">PROD 211 · Form</div><p>A hand-shaped model exploring how a single surface can move from concave to convex and still read as one object.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+#process{background:var(--gr2);color:#ecebe7}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.flow{display:flex;align-items:center;justify-content:space-between;gap:4px;list-style:none;margin:0;padding:8px 0}
+.flow .st{flex:0 1 auto;display:grid;place-items:center;text-align:center;min-height:64px;padding:10px 20px;border:2px solid #ecebe7;border-radius:999px;font:700 clamp(20px,2.2vw,28px)/1.05 "Barlow Condensed",sans-serif}
+.flow .st.end{background:var(--org);border-color:var(--org);color:#111}
+.flow .ar{flex:1 1 60px;min-width:44px;max-width:140px}
+.flow .ar svg{width:100%;height:40px;overflow:visible}
+.flow .ar path{fill:none;stroke:var(--org);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:860px){.flow{flex-direction:column;gap:0}.flow .st{width:min(100%,320px)}.flow .ar{flex:none;width:40px;height:60px;max-width:none}.flow .ar svg{width:60px;height:40px;transform:translate(-10px,10px) rotate(90deg)}}
+</style>
+<section class="band" id="process">
+  <div class="wrap">
+    <h2 class="vh">My workflow</h2>
+    <ol class="flow">
+      <li class="st">The Brain</li>
+      <li class="ar" aria-hidden="true"><svg viewBox="0 0 120 40"><path d="M4 20 C30 2 50 38 76 20 S104 10 112 20"/><path d="M102 11 L113 20 L102 29"/></svg></li>
+      <li class="st">Sketching</li>
+      <li class="ar" aria-hidden="true"><svg viewBox="0 0 120 40"><path d="M4 20 C30 2 50 38 76 20 S104 10 112 20"/><path d="M102 11 L113 20 L102 29"/></svg></li>
+      <li class="st">Design</li>
+      <li class="ar" aria-hidden="true"><svg viewBox="0 0 120 40"><path d="M4 20 C30 2 50 38 76 20 S104 10 112 20"/><path d="M102 11 L113 20 L102 29"/></svg></li>
+      <li class="st">Engineer</li>
+      <li class="ar" aria-hidden="true"><svg viewBox="0 0 120 40"><path d="M4 20 C30 2 50 38 76 20 S104 10 112 20"/><path d="M102 11 L113 20 L102 29"/></svg></li>
+      <li class="st end">Fruition and Final Form</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 64px}
+.about p{font-size:17px;max-width:38em;margin:16px 0 0}
+.facts{margin:0;display:grid;gap:0;align-content:start}
+.facts div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts div:first-child{border-top:1px solid var(--line)}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0;font-weight:600}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+@media(max-width:420px){.facts div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <p>I'm a sophomore in Industrial Design at Drexel. My interest in audio started behind the decks: DJing private events taught me how much the gear matters, from how loud and clear a speaker can play to how well it survives being hauled in, set up and packed out night after night.</p>
+      <p>That experience is what pushed me toward audio-based projects. Most of my design work now is compact audio: portable speakers and small systems built to be loud, hold up to rough use, and last a long time between charges.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>School</dt><dd>Drexel University</dd></div>
+      <div><dt>Major</dt><dd>Industrial Design</dd></div>
+      <div><dt>Focus</dt><dd>Portable audio, durable products</dd></div>
+      <div><dt>Looking for</dt><dd>Co-op or internship on an ID or engineering team, plus freelance design work</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+#contact{background:var(--org);color:#111}
+#contact .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+#contact h2{font-size:clamp(40px,7vw,84px)}
+#contact p{margin:8px 0 0;font-size:18px}
+#contact .btn{border-color:#111;color:#111}
+#contact .btn.dark{background:#111;color:#fff}
+#contact .mail{font-weight:600;overflow-wrap:anywhere}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+<section class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk.</h2>
+      <p>Open to co-op, internship and freelance design work. Email me at <span class="mail">sam291427@gmail.com</span></p>
+    </div>
+    <div class="cta">
+      <a class="btn dark" href="mailto:sam291427@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/">LinkedIn</a>
+      <a class="btn" href="resume.pdf">Resume</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Sam Schwab</span><span>Industrial Design · Philadelphia</span></div></footer>
+
+</body>
+</html>
